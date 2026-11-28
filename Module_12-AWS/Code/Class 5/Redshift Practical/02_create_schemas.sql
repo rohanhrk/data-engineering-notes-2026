@@ -17,3 +17,12 @@ create schema if not exists staging;
 create schema if not exists sales;
 create schema if not exists analytics;
 create schema if not exists sandbox
+
+
+-- Validation query:
+-- pg_namespace stores schema metadata in the current database.
+-- This confirms the layered structure before any tables are created.
+select nspname as schema_name
+from pg_namespace
+where nspname in ('staging', 'sales', 'analytics', 'sandbox')
+order by 1
