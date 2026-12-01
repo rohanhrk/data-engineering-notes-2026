@@ -8,3 +8,24 @@ CREATE TABLE p2p.purchase_orders (
         REFERENCES p2p.suppliers(supplier_id)
 );
 
+
+WITH total_line_amount_summary as (
+    SELECT 
+        po_id,
+        SUM(quantity * unit_price) as total_line_amount
+    FROM p2p.purchase_order_lines
+    GROUP BY po_id
+), financial_difference as (
+    SELECT
+        p.*,
+        t.total_line_amount,
+        p.total_amount - t.total_line_amount as fin_dif
+    FROM p2p.purchase_order_headers p
+    INNER JOIN total_line_amount_summary t
+    ON p.po_id = t.po_id
+)
+
+SELECT
+    *
+FROM financial_difference
+WHERE fin_dif = 0
