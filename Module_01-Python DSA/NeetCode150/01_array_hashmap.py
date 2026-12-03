@@ -52,3 +52,37 @@ def isAnagram(self, s: str, t: str) -> bool:
             return False
     
     return True
+
+# -------------------------------------------------------------------
+
+# problem 3: Two Sum
+# url: https://neetcode.io/problems/two-integer-sum/question
+# Mathod 00 - Nexted loop 
+def twoSum(self, nums: list[int], target: int) -> list[int]:
+    ans = []
+    for idx1 in range(0, len(nums) - 1):
+        is_found = False
+        for idx2 in range(idx1 + 1, len(nums)):
+            sum = nums[idx1] + nums[idx2]
+            if sum == target:
+                ans = [idx1, idx2]
+                is_found = True
+                break
+        if is_found:
+            break
+    return ans
+
+# Mathod 1 - Using hashmap
+def twoSum(self, nums: list[int], target: int) -> list[int]:
+    map = {} # storing num with idx
+    ans = []
+    for idx in range(len(nums)):
+        num = nums[idx]
+        diff = target - num
+
+        if diff in map:
+            ans = [map.get(diff), idx]
+            break
+        
+        map[num] = idx
+    return ans
