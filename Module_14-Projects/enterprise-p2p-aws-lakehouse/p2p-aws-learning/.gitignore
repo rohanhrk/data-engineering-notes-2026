@@ -5,3 +5,6 @@ backups/
 performance.txt
 AWS.md
 cdk.out/
+data/format_comparison/
+reports/infrastructure_validation.json
+reports/kms_read_test.csv

@@ -5,3 +5,8 @@ Execution time: 7.72 seconds
 Orders/sec: 1295.34
 Records/sec: 7781.35
 
+File Format Comparasion
+CSV size: 785.57 KB
+JSON size: 3943.94 KB
+Parquet size: 163.52 KB
+Storage reduction (CSV to Parquet): 79.18%
