@@ -10,3 +10,23 @@ CSV size: 785.57 KB
 JSON size: 3943.94 KB
 Parquet size: 163.52 KB
 Storage reduction (CSV to Parquet): 79.18%
+
+
+
+operation_counts = {
+    "insert_event": 0,
+    "update_event": 0,
+    "delete_event": 0
+}
+for cdc_event in cdc_events:
+    if cdc_event["operation"] == 'I':
+        operation_counts[insert_event] += 1
+    elif cdc_event["operation"] == 'U':
+        operation_counts[update_event] += 1
+    elif cdc_event["operation"] == 'D':
+        operation_counts[delete_event] += 1
+
+print(f"Insert events: {operation_counts[insert_event]}")
+print(f"Update events: {operation_counts[update_event]}")
+print(f"Delete events: {operation_counts[delete_event]}")
+print(f"Total events: {sum(operation_counts.values())}")

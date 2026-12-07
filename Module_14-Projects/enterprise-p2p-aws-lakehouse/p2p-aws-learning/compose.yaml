@@ -9,12 +9,24 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: p2p_learning
 
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=10
+      - -c
+      - max_wal_senders=10
+      - -c
+      - max_slot_wal_keep_size=1024MB
+      
     ports:
       - "127.0.0.1:55432:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./sql:/sql:ro
+    
 
   pgadmin:
     image: dpage/pgadmin4:7.7
