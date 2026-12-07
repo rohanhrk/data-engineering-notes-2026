@@ -10,3 +10,4 @@ reports/infrastructure_validation.json
 reports/kms_read_test.csv
 sparkenv/
 pythonenv/
+data/join_datasets/
