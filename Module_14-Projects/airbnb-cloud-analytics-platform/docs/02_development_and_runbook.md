@@ -1,0 +1,630 @@
+# Development Guide and Project Runbook
+
+[Back to README](../README.md)
+
+## 1. Prerequisites
+
+- AWS account with appropriate S3 and IAM permissions.
+- Snowflake account.
+- Python version compatible with the project dependencies.
+- uv package manager.
+- Git.
+- Visual Studio Code or another development environment.
+
+## 2. Project Structure
+
+```text
+airbnb-cloud-analytics-platform/
+├── README.md
+├── pyproject.toml
+├── uv.lock
+├── .gitignore
+├── config/
+│   └── settings.py
+├── scripts/
+│   └── run_dbt.py
+├── sql/
+│   ├── 01_ddl.sql
+│   ├── 02_stage.sql
+│   ├── 03_load.sql
+│   └── 04_monitoring.sql
+├── data/
+│   ├── bookings.csv
+│   ├── hosts.csv
+│   └── listings.csv
+├── airbnb_cloud_analytics_platform_project/
+│   ├── dbt_project.yml
+│   ├── models/
+│   │   ├── sources/
+│   │   ├── bronze/
+│   │   ├── silver/
+│   │   └── gold/
+│   ├── macros/
+│   ├── snapshots/
+│   ├── tests/
+│   ├── analyses/
+│   └── seeds/
+└── docs/
+    ├── 01_architecture_and_data_model.md
+    ├── 02_development_and_runbook.md
+    ├── 03_data_quality_and_monitoring.md
+    ├── 04_business_analytics.md
+    └── assets/
+```
+
+Validation and quarantine models follow the configured dbt model organization.
+
+## 3. File Reference Guide
+
+### Root and Configuration Files
+
+| File | Responsibility |
+|---|---|
+| README.md | Project overview and documentation navigation |
+| pyproject.toml | Python dependencies and project configuration |
+| uv.lock | Locked dependency versions |
+| .gitignore | Exclusion of credentials and generated files |
+| .env | Local sensitive configuration, when used |
+| config/settings.py | Centralized project and connection settings |
+
+### Snowflake Setup Files
+
+| File | Responsibility |
+|---|---|
+| 01_ddl.sql | Create database objects and staging structures |
+| 02_stage.sql | Configure storage integration, file formats and external stages |
+| 03_load.sql | Load AWS S3 files into Snowflake staging tables |
+| 04_monitoring.sql | Create monitoring and reconciliation objects |
+
+### Source Data Files
+
+| File | Responsibility |
+|---|---|
+| bookings.csv | Booking transactions and financial attributes |
+| hosts.csv | Host identifiers and profile attributes |
+| listings.csv | Listing identifiers, host references and pricing attributes |
+
+### Execution and Configuration
+
+| File | Responsibility |
+|---|---|
+| scripts/run_dbt.py | Execute the configured dbt pipeline |
+| dbt_project.yml | Configure dbt models, paths and materializations |
+| profiles.yml | Configure Snowflake connection and execution targets |
+| sources.yml | Register source tables and dependencies |
+| schema.yml | Define model documentation and generic tests |
+
+### Bronze Models
+
+| File | Responsibility |
+|---|---|
+| bronze_bookings.sql | Preserve source booking records |
+| bronze_hosts.sql | Preserve source host records |
+| bronze_listings.sql | Preserve source listing records |
+
+### Validation Models
+
+| File | Responsibility |
+|---|---|
+| validate_bookings.sql | Validate and classify booking records |
+| validate_hosts.sql | Validate and classify host records |
+| validate_listings.sql | Validate and classify listing records |
+
+Quarantine models retain rejected records and applicable failure reasons.
+
+### Silver Models
+
+| File | Responsibility |
+|---|---|
+| silver_bookings.sql | Produce trusted bookings and financial measures |
+| silver_hosts.sql | Produce standardized host profiles |
+| silver_listings.sql | Produce trusted listing attributes |
+
+### Snapshot Files
+
+| File | Responsibility |
+|---|---|
+| dim_bookings.yml | Preserve historical booking versions |
+| dim_hosts.yml | Preserve historical host versions |
+| dim_listings.yml | Preserve historical listing versions |
+
+### Gold Models
+
+| File | Responsibility |
+|---|---|
+| dim_date.sql | Generate the calendar dimension |
+| fact_bookings.sql | Produce booking-level analytical measures |
+| obt.sql | Produce a denormalized analytical serving dataset |
+
+### Reusable Macros
+
+| File | Responsibility |
+|---|---|
+| generate_schema_name.sql | Control Snowflake schema naming |
+| multiply.sql | Reusable numeric calculation logic |
+| tag.sql | Business categorization logic |
+| trimmer.sql | Reusable string standardization |
+
+### Financial Validation Tests
+
+| File | Responsibility |
+|---|---|
+| assert_silver_financial_calculation.sql | Independently validate Silver financial values |
+| assert_fact_financial_calculation.sql | Independently validate Gold financial values |
+| assert_booking_fee_calculation.sql | Validate the service-fee calculation |
+
+The dbt tests directory also contains the applicable source, classification, dimensional and reconciliation assertions.
+
+### Runtime Artifacts
+
+| File | Responsibility |
+|---|---|
+| target/manifest.json | dbt project metadata and dependency graph |
+| target/run_results.json | Execution statuses, timings and failure details |
+| target/catalog.json | Database and column metadata generated by dbt docs |
+| target/compiled/ | Compiled SQL models |
+| target/run/ | Executable SQL generated by dbt |
+| logs/dbt.log | Detailed execution logs |
+
+Generated runtime artifacts should not be manually edited.
+
+### Documentation Assets
+
+| File | Responsibility |
+|---|---|
+| architecture-design.png | End-to-end architecture illustration |
+| data-warehouse-model.png | Dimensional model and OBT illustration |
+| dq-dashboard.png | Implemented Snowsight monitoring dashboard |
+
+## 4. Runtime vs Setup Files
+
+Setup files initialize the warehouse environment.
+
+```text
+01_ddl.sql
+02_stage.sql
+03_load.sql
+04_monitoring.sql
+```
+
+Recurring transformation files execute against the initialized environment.
+
+```text
+config/settings.py
+scripts/run_dbt.py
+dbt_project.yml
+models/
+macros/
+snapshots/
+tests/
+```
+
+The ingestion and monitoring initialization scripts do not need to be recreated for every transformation run.
+
+Source loading is repeated when new source files are available.
+
+## 5. Environment Setup
+
+### Clone Repository
+
+```bash
+git clone <repository-url>
+cd airbnb-cloud-analytics-platform
+```
+
+### Install Dependencies
+
+```bash
+uv sync
+```
+
+### Activate Environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+## 6. Configure AWS
+
+The source storage setup requires:
+
+1. An AWS S3 bucket.
+2. Source CSV files uploaded to the configured prefix.
+3. An IAM role authorized for the required S3 locations.
+4. Snowflake storage integration.
+5. An IAM trust relationship using the Snowflake-provided identity and external ID.
+
+Validate the storage integration and permitted S3 locations before loading data.
+
+Do not expose access keys or sensitive trust configuration in the public repository.
+
+## 7. Configure Snowflake
+
+Configure the connection settings used by config/settings.py.
+
+Typical environment variables include:
+
+```text
+SNOWFLAKE_ACCOUNT
+SNOWFLAKE_USER
+SNOWFLAKE_PASSWORD
+SNOWFLAKE_ROLE
+SNOWFLAKE_WAREHOUSE
+SNOWFLAKE_DATABASE
+SNOWFLAKE_MONITORING_SCHEMA
+```
+
+The exact variables must match the project configuration.
+
+### Example dbt Profile
+
+Create profiles.yml in the configured dbt profile directory.
+
+```yaml
+airbnb_cloud_analytics_platform_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      schema: GOLD
+      threads: 4
+```
+
+The schema configuration must be consistent with dbt_project.yml and the custom schema-generation macro.
+
+Environment variables must be available to the executing process.
+
+## 8. Initialize Snowflake Objects
+
+Execute the setup scripts in dependency order using authorized roles.
+
+```text
+01_ddl.sql
+    |
+    v
+02_stage.sql
+    |
+    v
+03_load.sql
+    |
+    v
+04_monitoring.sql
+```
+
+Validate each stage before proceeding.
+
+### Source Loading Validation
+
+```sql
+SELECT 'BOOKINGS' AS ENTITY, COUNT(*) AS RECORD_COUNT
+FROM STAGING.BOOKINGS
+
+UNION ALL
+
+SELECT 'HOSTS', COUNT(*)
+FROM STAGING.HOSTS
+
+UNION ALL
+
+SELECT 'LISTINGS', COUNT(*)
+FROM STAGING.LISTINGS;
+```
+
+Compare source and staging row counts using the applicable ingestion batch.
+
+## 9. File Execution Dependencies
+
+```mermaid
+flowchart TD
+    A[Source CSV Files] --> B[AWS S3]
+    C[01_ddl.sql] --> D[02_stage.sql]
+    D --> E[03_load.sql]
+    B --> E
+    E --> F[STAGING]
+    F --> G[Bronze Models]
+    G --> H[Validation Models]
+    H -->|Rejected| I[Quarantine]
+    H -->|Accepted| J[Silver Models]
+    J --> K[SCD Type 2 Snapshots]
+    J --> L[Fact Bookings]
+    K --> L
+    M[Date Dimension] --> L
+    L --> N[OBT]
+    K --> N
+    O[run_dbt.py] -. Execution .-> G
+    P[dbt_project.yml] -. Configuration .-> G
+    Q[Macros] -. Reusable Logic .-> H
+    H --> R[dbt Tests]
+    L --> R
+    N --> R
+    R --> S[Execution Artifacts]
+    S --> T[Monitoring Publication]
+    U[04_monitoring.sql] --> V[MONITORING]
+    T --> V
+    V --> W[Snowsight Dashboard]
+```
+
+The diagram represents logical execution dependencies. dbt resolves the actual transformation graph through ref() and source() dependencies.
+
+## 10. Execute the Pipeline
+
+Run the integrated execution workflow from the repository root.
+
+```bash
+uv run python -m scripts.run_dbt
+```
+
+Review the execution output, quality results and monitoring publication status.
+
+### Individual dbt Commands
+
+Navigate to the dbt project directory.
+
+```bash
+cd airbnb_cloud_analytics_platform_project
+```
+
+Validate the connection and project configuration.
+
+```bash
+dbt debug
+dbt parse
+dbt compile
+```
+
+Build the project.
+
+```bash
+dbt build
+```
+
+Build individual layers.
+
+```bash
+dbt run --select bronze.*
+dbt run --select silver.*
+dbt run --select gold.*
+```
+
+Build a model and its upstream dependencies.
+
+```bash
+dbt build --select +fact_bookings
+```
+
+Build a model and its downstream dependencies.
+
+```bash
+dbt build --select fact_bookings+
+```
+
+Execute snapshots.
+
+```bash
+dbt snapshot
+```
+
+Execute tests.
+
+```bash
+dbt test
+```
+
+Generate documentation and lineage.
+
+```bash
+dbt docs generate
+dbt docs serve
+```
+
+Direct dbt invocations may not execute a separate monitoring publication workflow.
+
+## 11. Developer Guide
+
+### Development Principles
+
+- Preserve source-aligned Bronze records.
+- Centralize business acceptance rules.
+- Retain rejected records for investigation.
+- Maintain one authoritative calculation for each business measure.
+- Preserve historical entity versions.
+- Maintain a consistent fact grain.
+- Reuse existing macros.
+- Prevent duplicate records and financial double-counting.
+
+### Development Workflow
+
+```text
+Create Feature Branch
+    |
+    v
+Modify Model or Utility
+    |
+    v
+Compile and Validate
+    |
+    v
+Execute Targeted Models
+    |
+    v
+Run Relevant Tests
+    |
+    v
+Validate Reconciliation
+    |
+    v
+Review Monitoring Results
+    |
+    v
+Commit and Push
+```
+
+### Adding a New Model
+
+| Requirement | Model Location |
+|---|---|
+| Source-aligned ingestion | Bronze |
+| Business validation | Validation |
+| Rejected-record handling | Quarantine |
+| Standardization | Silver |
+| Historical tracking | Snapshots |
+| Fact and dimensions | Gold |
+| Business aggregations | Gold analytics |
+| Reusable calculation | Macros |
+| Data quality assertion | Tests |
+
+### Referencing Models
+
+Use ref() for transformation dependencies.
+
+```sql
+SELECT
+    BOOKING_ID,
+    BOOKING_DATE,
+    TOTAL_AMOUNT,
+    SERVICE_FEE
+FROM {{ ref('fact_bookings') }}
+```
+
+Use source() when referencing registered staging tables.
+
+```sql
+SELECT *
+FROM {{ source('staging', 'bookings') }}
+```
+
+The source identifier must match the source configuration.
+
+### Adding a Business Metric
+
+1. Define the business requirement.
+2. Define the analytical grain.
+3. Identify authoritative source columns.
+4. Establish eligible booking statuses.
+5. Identify required dimension relationships.
+6. Implement the calculation.
+7. Handle NULL values and zero denominators.
+8. Validate join cardinality.
+9. Reconcile results.
+10. Document the business definition.
+
+### Adding a Source Entity
+
+1. Define source schema and business keys.
+2. Configure staging and ingestion.
+3. Register the dbt source.
+4. Implement Bronze processing.
+5. Add validation and quarantine handling.
+6. Implement Silver transformations.
+7. Determine historical tracking requirements.
+8. Define analytical relationships.
+9. Add relevant quality tests.
+10. Update monitoring and documentation.
+
+## 12. Regression Validation
+
+| Scenario | Expected Behaviour |
+|---|---|
+| New source records | Eligible records become available downstream |
+| Duplicate source records | Intended business grain is preserved |
+| Replayed source files | No unintended duplicate business records |
+| Updated host profile | Historical version maintained when applicable |
+| Updated listing | Historical listing change preserved |
+| Invalid booking | Rejected and retained for investigation |
+| Financial error | Relevant quality check identifies discrepancy |
+| Missing dimension | Coverage monitoring identifies the issue |
+| Repeated execution | Consistent results for unchanged inputs |
+
+## 13. Operational Runbook
+
+### Before Execution
+
+- Confirm source availability.
+- Verify Snowflake connectivity.
+- Confirm warehouse and role configuration.
+- Verify storage integration.
+- Review source loading results.
+
+### After Execution
+
+- Review dbt execution statuses.
+- Investigate failed quality checks.
+- Validate accepted and rejected populations.
+- Verify booking-level grain.
+- Validate financial reconciliation.
+- Confirm monitoring results.
+- Review Snowsight dashboard metrics.
+
+## 14. Troubleshooting
+
+| Issue | Investigation |
+|---|---|
+| Snowflake connection failure | Account, credentials, network and permissions |
+| S3 access failure | IAM trust policy, storage integration and allowed locations |
+| CSV loading failure | File format, column mapping and COPY history |
+| Compilation failure | Jinja syntax, macros and model references |
+| Duplicate records | Business keys, deduplication and merge conditions |
+| Snapshot issue | Unique keys, change detection and validity periods |
+| Incorrect financial totals | Calculation logic, joins and aggregation grain |
+| Missing dimension references | Historical matching and accepted source population |
+| Missing monitoring results | Execution artifacts and publication status |
+
+Avoid destructive full-refresh operations until the root cause and recovery implications have been reviewed.
+
+## 15. Security and Cost Management
+
+- Keep credentials outside version control.
+- Restrict AWS IAM and Snowflake roles.
+- Use administrative roles only for authorized setup.
+- Enable appropriate warehouse auto-suspend.
+- Avoid unnecessary full-refresh operations.
+- Review query performance and compute consumption.
+- Restrict access to rejected source records.
+- Grant analytical users read-only access where appropriate.
+
+## 16. Git Development Workflow
+
+```bash
+git checkout -b feature/model-enhancement
+
+git status
+git diff
+
+git add <reviewed-files>
+
+git commit -m "feat: enhance analytical model"
+
+git push origin feature/model-enhancement
+```
+
+### Code Review Checklist
+
+- [ ] Model grain is documented.
+- [ ] Dependencies use ref() or source().
+- [ ] SQL formatting is consistent.
+- [ ] Incremental behaviour is validated.
+- [ ] Duplicate handling is correct.
+- [ ] Historical relationships are preserved.
+- [ ] Financial measures reconcile.
+- [ ] Relevant tests pass.
+- [ ] Monitoring results are verified.
+- [ ] Credentials are excluded from Git.
+- [ ] Documentation is updated.
+
+Automated CI/CD is a future enhancement.
+
+[Back to README](../README.md)

@@ -1,0 +1,7 @@
+pandas
+faker
+boto3
+python-dotenv
+dbt-snowflake
+snowflake-connector-python
+pytest

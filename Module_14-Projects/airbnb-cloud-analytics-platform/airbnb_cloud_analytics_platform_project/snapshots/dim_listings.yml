@@ -1,0 +1,23 @@
+snapshots:
+  - name: dim_listings
+    description: >
+      SCD Type 2 dimension maintaining
+      historical changes to Airbnb listings.
+    relation: ref("listings")
+
+    config:
+      schema: gold
+      database: AIRBNB_DEV_DB
+      unique_key: listing_id
+      strategy: check
+      check_cols:
+      - host_id
+      - property_type
+      - room_type
+      - city
+      - country
+      - accommodates
+      - bedrooms
+      - bathrooms
+      - tag
+      dbt_valid_to_current: "to_date('9999-12-31')"

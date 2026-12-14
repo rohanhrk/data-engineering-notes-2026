@@ -1,0 +1,14 @@
+snapshots:
+  - name: dim_bookings
+    description: >
+      Historical changes to Airbnb booking status.
+    relation: ref("bookings")
+
+    config:
+      schema: gold
+      database: AIRBNB_DEV_DB
+      unique_key: booking_id
+      strategy: check
+      check_cols:
+        - booking_status
+      dbt_valid_to_current: "to_date('9999-12-31')"

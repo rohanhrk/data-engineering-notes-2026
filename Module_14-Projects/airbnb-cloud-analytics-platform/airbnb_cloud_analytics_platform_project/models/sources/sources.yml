@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: staging
+    database: AIRBNB_DEV_DB
+    schema: STAGING
+    description: Source-aligned Airbnb data ingested from AWS S3.
+
+    tables:
+      - name: hosts
+        description: Raw Airbnb host records.
+        columns:
+          - name: host_id
+            description: Host business identifier.
+          - name: host_name
+            description: Name of the host.
+          - name: host_since
+            description: Date the host joined Airbnb.
+          - name: is_superhost
+            description: Superhost indicator.
+          - name: response_rate
+            description: Host response percentage.
+          - name: created_at
+            description: Source record timestamp.
+          - name: ingested_at
+            description: Snowflake ingestion timestamp.
+
+      - name: listings
+        description: Raw Airbnb property listing records.
+        columns:
+          - name: listing_id
+            description: Listing business identifier.
+          - name: host_id
+            description: Associated host identifier.
+          - name: property_type
+            description: Type of property.
+          - name: room_type
+            description: Type of accommodation offered.
+          - name: city
+            description: City where the property is located.
+          - name: country
+            description: Country where the property is located.
+          - name: accommodates
+            description: Maximum guest accommodation capacity.
+          - name: bedrooms
+            description: Number of bedrooms.
+          - name: bathrooms
+            description: Number of bathrooms.
+          - name: price_per_night
+            description: Nightly listing price.
+          - name: created_at
+            description: Source record timestamp.
+          - name: ingested_at
+            description: Snowflake ingestion timestamp.
+
+      - name: bookings
+        description: Raw Airbnb booking transactions.
+        columns:
+          - name: booking_id
+            description: Booking business identifier.
+          - name: listing_id
+            description: Associated property listing.
+          - name: booking_date
+            description: Date of the booking.
+          - name: nights_booked
+            description: Number of nights booked.
+          - name: booking_amount
+            description: Booking price per night.
+          - name: cleaning_fee
+            description: Cleaning fee charged for the booking.
+          - name: service_fee
+            description: Service fee charged for the booking.
+          - name: booking_status
+            description: Original source booking status.
+          - name: created_at
+            description: Source record timestamp.
+          - name: ingested_at
+            description: Snowflake ingestion timestamp.

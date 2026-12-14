@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: silver_hosts
+    description: >
+      Current accepted host records containing standardized
+      attributes and derived response quality classifications.
+    columns:
+      - name: host_id
+        description: Unique accepted host business identifier.
+      - name: host_name
+        description: Standardized host name.
+      - name: host_since
+        description: Date the host joined Airbnb.
+      - name: is_superhost
+        description: Superhost indicator.
+      - name: response_rate
+        description: Validated host response percentage.
+      - name: response_rate_quality
+        description: Derived host response quality classification.
+      - name: created_at
+        description: Accepted source record timestamp.
+
+  - name: silver_listings
+    description: >
+      Current accepted property listing records containing
+      validated attributes and derived pricing classifications.
+    columns:
+      - name: listing_id
+        description: Unique accepted listing business identifier.
+      - name: host_id
+        description: Associated accepted host identifier.
+      - name: property_type
+        description: Property classification.
+      - name: room_type
+        description: Accommodation classification.
+      - name: city
+        description: Property city.
+      - name: country
+        description: Property country.
+      - name: accommodates
+        description: Maximum guest accommodation capacity.
+      - name: bedrooms
+        description: Number of bedrooms.
+      - name: bathrooms
+        description: Number of bathrooms.
+      - name: tag
+        description: Derived nightly price category.
+      - name: created_at
+        description: Accepted source record timestamp.
+
+  - name: silver_bookings
+    description: >
+      Current accepted booking transactions containing normalized
+      booking statuses and derived financial measures.
+    columns:
+      - name: booking_id
+        description: Unique accepted booking business identifier.
+      - name: listing_id
+        description: Associated accepted property listing.
+      - name: booking_date
+        description: Booking transaction date.
+      - name: booking_status
+        description: Normalized booking lifecycle status.
+      - name: nights_booked
+        description: Validated number of nights booked.
+      - name: booking_amount
+        description: Validated booking price per night.
+      - name: total_amount
+        description: Room value calculated as nights multiplied by nightly amount.
+      - name: cleaning_fee
+        description: Validated cleaning fee.
+      - name: service_fee
+        description: Validated service fee.
+      - name: created_at
+        description: Accepted source record timestamp.

@@ -1,0 +1,159 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: >
+      Calendar dimension containing one record per date
+      from 2000-01-01 through 2050-12-31.
+    columns:
+      - name: date_key
+        description: Numeric calendar key in YYYYMMDD format.
+      - name: full_date
+        description: Complete calendar date.
+      - name: day_of_month
+        description: Day number within the month.
+      - name: day_name
+        description: Name of the weekday.
+      - name: day_of_week
+        description: ISO weekday number.
+      - name: week_of_year
+        description: ISO week number.
+      - name: iso_week_year
+        description: Year associated with the ISO week.
+      - name: month_number
+        description: Numeric month of the year.
+      - name: month_name
+        description: Name of the calendar month.
+      - name: quarter
+        description: Calendar quarter.
+      - name: year
+        description: Calendar year.
+      - name: is_weekend
+        description: Weekend indicator.
+
+  - name: fact_bookings
+    description: >
+      Transaction fact table containing one record per accepted
+      booking with historical dimension associations and
+      financial measures.
+    columns:
+      - name: booking_id
+        description: Unique booking business identifier.
+      - name: listing_sk
+        description: Historical listing surrogate key.
+      - name: host_sk
+        description: Historical host surrogate key.
+      - name: date_key
+        description: Associated calendar dimension key.
+      - name: listing_id
+        description: Listing business identifier.
+      - name: host_id
+        description: Host business identifier.
+      - name: booking_date
+        description: Booking transaction date.
+      - name: booking_status
+        description: Current accepted booking status.
+      - name: total_amount
+        description: Total room value excluding additional fees.
+      - name: cleaning_fee
+        description: Booking cleaning fee.
+      - name: service_fee
+        description: Booking service fee.
+      - name: booking_count
+        description: Additive booking count measure equal to one.
+      - name: listing_match_status
+        description: Historical, inferred or unknown listing association.
+      - name: host_match_status
+        description: Historical, inferred or unknown host association.
+      - name: created_at
+        description: Source record timestamp.
+      - name: dw_loaded_at
+        description: Data warehouse processing timestamp.
+
+  - name: obt
+    description: >
+      Current-state analytical view containing one row per
+      accepted booking, enriched exclusively with current
+      listing and host dimension attributes.
+
+    columns:
+      - name: booking_id
+        description: Unique booking business identifier.
+      - name: listing_id
+        description: Listing business identifier.
+      - name: date_key
+        description: Booking calendar key.
+      - name: booking_date
+        description: Booking transaction date.
+      - name: booking_status
+        description: Current booking status.
+      - name: total_amount
+        description: Total room booking amount.
+      - name: cleaning_fee
+        description: Booking cleaning fee.
+      - name: service_fee
+        description: Booking service fee.
+      - name: booking_count
+        description: Additive booking count.
+      - name: booking_created_at
+        description: Source booking timestamp.
+      - name: dw_loaded_at
+        description: Warehouse processing timestamp.
+      - name: listing_sk
+        description: Current listing surrogate key.
+      - name: host_id
+        description: Current listing owner identifier.
+      - name: property_type
+        description: Current property classification.
+      - name: room_type
+        description: Current room classification.
+      - name: city
+        description: Current property city.
+      - name: country
+        description: Current property country.
+      - name: accommodates
+        description: Current accommodation capacity.
+      - name: bedrooms
+        description: Current bedroom count.
+      - name: bathrooms
+        description: Current bathroom count.
+      - name: tag
+        description: Current pricing classification.
+      - name: listing_created_at
+        description: Source listing timestamp.
+      - name: host_sk
+        description: Current host surrogate key.
+      - name: host_name
+        description: Current host name.
+      - name: host_since
+        description: Host registration date.
+      - name: is_superhost
+        description: Current superhost indicator.
+      - name: response_rate
+        description: Current host response percentage.
+      - name: response_rate_quality
+        description: Current host response quality.
+      - name: host_created_at
+        description: Source host timestamp.
+      - name: full_date
+        description: Calendar date.
+      - name: day_of_month
+        description: Day within the month.
+      - name: day_name
+        description: Name of the weekday.
+      - name: day_of_week
+        description: ISO weekday number.
+      - name: week_of_year
+        description: ISO week number.
+      - name: iso_week_year
+        description: ISO week year.
+      - name: month_number
+        description: Calendar month number.
+      - name: month_name
+        description: Calendar month name.
+      - name: quarter
+        description: Calendar quarter.
+      - name: year
+        description: Calendar year.
+      - name: is_weekend
+        description: Weekend indicator.

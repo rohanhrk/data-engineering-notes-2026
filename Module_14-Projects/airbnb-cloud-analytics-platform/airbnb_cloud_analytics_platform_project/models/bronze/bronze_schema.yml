@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: bronze_hosts
+    description: >
+      Raw incremental host records. Preserves source versions,
+      duplicates and late-arriving records.
+    columns:
+      - name: host_id
+        description: Host business identifier.
+      - name: host_name
+        description: Original host name.
+      - name: host_since
+        description: Date the host joined Airbnb.
+      - name: is_superhost
+        description: Superhost indicator.
+      - name: response_rate
+        description: Original host response percentage.
+      - name: created_at
+        description: Source record timestamp.
+      - name: ingested_at
+        description: Timestamp used for incremental ingestion.
+
+  - name: bronze_listings
+    description: >
+      Raw incremental listing records preserving source history,
+      duplicate occurrences and late-arriving versions.
+    columns:
+      - name: listing_id
+        description: Listing business identifier.
+      - name: host_id
+        description: Associated host identifier.
+      - name: property_type
+        description: Original property classification.
+      - name: room_type
+        description: Original room classification.
+      - name: city
+        description: Property city.
+      - name: country
+        description: Property country.
+      - name: accommodates
+        description: Maximum guest accommodation capacity.
+      - name: bedrooms
+        description: Number of bedrooms.
+      - name: bathrooms
+        description: Number of bathrooms.
+      - name: price_per_night
+        description: Original nightly listing price.
+      - name: created_at
+        description: Source record timestamp.
+      - name: ingested_at
+        description: Timestamp used for incremental ingestion.
+
+  - name: bronze_bookings
+    description: >
+      Raw incremental booking transactions preserving original
+      financial attributes and source versions.
+    columns:
+      - name: booking_id
+        description: Booking business identifier.
+      - name: listing_id
+        description: Associated property listing.
+      - name: booking_date
+        description: Booking transaction date.
+      - name: nights_booked
+        description: Number of nights booked.
+      - name: booking_amount
+        description: Booking price per night.
+      - name: cleaning_fee
+        description: Original cleaning fee.
+      - name: service_fee
+        description: Original service fee.
+      - name: booking_status
+        description: Original source booking status.
+      - name: created_at
+        description: Source record timestamp.
+      - name: ingested_at
+        description: Timestamp used for incremental ingestion.

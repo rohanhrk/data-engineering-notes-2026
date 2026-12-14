@@ -1,0 +1,19 @@
+snapshots:
+  - name: dim_hosts
+    description: >
+      SCD Type 2 dimension maintaining
+      historical changes to Airbnb hosts.
+    relation: ref("hosts")
+
+    config:
+      schema: gold
+      database: AIRBNB_DEV_DB
+      unique_key: host_id
+      strategy: check
+      check_cols:
+        - host_name
+        - host_since
+        - is_superhost
+        - response_rate
+        - response_rate_quality
+      dbt_valid_to_current: "to_date('9999-12-31')"

@@ -1,0 +1,36 @@
+[project]
+name = "airbnb-cloud-analytics-platform"
+version = "0.1.0"
+description = "End-to-end Airbnb analytics platform using AWS S3, Snowflake and dbt."
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "dbt-core==1.12.8",
+    "dbt-snowflake==1.12.6",
+    "python-dotenv",
+    "snowflake-connector-python",
+    "boto3",
+]
+
+[dependency-groups]
+dev = [
+    "shandy-sqlfmt[jinjafmt]",
+]
+
+[project.scripts]
+airbnb-cloud-analytics-platform = "airbnb_cloud_analytics_platform:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+link-mode = "copy"
+
+[tool.sqlfmt]
+exclude = [
+    "target/**/*",
+    "dbt_packages/**/*",
+    ".venv/**/*",
+]
