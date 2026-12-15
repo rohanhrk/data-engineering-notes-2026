@@ -1,7 +1,12 @@
 from typing import list
 
+# -------------------------------------------------------------------
+
 # problem 1: Contains Duplicate
-# url: https://neetcode.io/problems/duplicate-integer/question
+# url: https://neetcode.io/problems/duplicate-integer/
+
+# -------------------------------------------------------------------
+
 def hasDuplicate(self, nums: list[int]) -> bool:
     map = {}
     for num in nums:
@@ -16,6 +21,9 @@ def hasDuplicate(self, nums: list[int]) -> bool:
 # problem 2: Contains Duplicate
 # url: https://neetcode.io/problems/is-anagram/question
 # Mathod 00 - Using frequency hashmap
+
+# -------------------------------------------------------------------
+
 def isAnagram(self, s: str, t: str) -> bool:
     if len(s) != len(t):
         return False
@@ -58,6 +66,9 @@ def isAnagram(self, s: str, t: str) -> bool:
 # problem 3: Two Sum
 # url: https://neetcode.io/problems/two-integer-sum/question
 # Mathod 00 - Nexted loop 
+
+# -------------------------------------------------------------------
+
 def twoSum(self, nums: list[int], target: int) -> list[int]:
     ans = []
     for idx1 in range(0, len(nums) - 1):
